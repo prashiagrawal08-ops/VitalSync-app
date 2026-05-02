@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediBot - VitalSync AI Healthcare Chatbot</title>
+    <meta name="description" content="AI-Based Healthcare Chatbot providing symptom guidance and wellness tracking.">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Sidebar Dashboard -->
+        <aside class="sidebar panel">
+            <div class="sidebar-scroll">
+                <div class="logo">
+                    <i class="ph ph-heartbeat"></i>
+                    <h1>MediBot</h1>
+                </div>
+                
+                <!-- Daily Affirmation -->
+                <div class="tracker-card highlight-card">
+                    <div class="tracker-header">
+                        <span><i class="ph ph-sparkle"></i> Daily Affirmation</span>
+                    </div>
+                    <p id="affirmation-text" class="italic-text mt-2 text-small">"You are capable of amazing things."</p>
+                </div>
+
+                <div class="wellness-section mt-4">
+                    <h3>Emergency Profile 🚑</h3>
+                    <div class="tracker-card">
+                        <div class="profile-grid">
+                            <div class="profile-item">
+                                <label>Blood Group</label>
+                                <input type="text" value="O+" class="clean-input">
+                            </div>
+                            <div class="profile-item">
+                                <label>Allergies</label>
+                                <input type="text" value="Penicillin" class="clean-input">
+                            </div>
+                            <div class="profile-item full-width">
+                                <label>Chronic Conditions</label>
+                                <input type="text" value="Mild Asthma" class="clean-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="mt-4">Wellness Tracking 📈</h3>
+                    <!-- Hydration -->
+                    <div class="tracker-card">
+                        <div class="tracker-header">
+                            <span><i class="ph ph-drop"></i> Hydration</span>
+                            <span id="water-count">0/8</span>
+                        </div>
+                        <p class="text-xs text-muted mb-2"><i class="ph ph-sun"></i> Weather Alert: Hot Day. Recommended: 10 Glasses</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="water-progress" style="width: 0%;"></div>
+                        </div>
+                        <button class="btn-small mt-2" onclick="addWater()">+ Add Glass</button>
+                    </div>
+
+                    <!-- Sleep Tracking -->
+                    <div class="tracker-card mt-4">
+                        <div class="tracker-header">
+                            <span><i class="ph ph-moon"></i> Sleep Quality</span>
+                            <span id="sleep-count">7 hrs</span>
+                        </div>
+                        <div class="progress-bar mb-2">
+                            <div class="progress-fill" id="sleep-progress" style="width: 87%; background: #6366f1;"></div>
+                        </div>
+                        <div class="flex-between">
+                            <button class="btn-small" onclick="adjustSleep(-1)">-</button>
+                            <span class="text-xs font-medium" id="sleep-status">Good</span>
+                            <button class="btn-small" onclick="adjustSleep(1)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Mood & Stress -->
+                    <div class="tracker-card mt-4">
+                        <div class="tracker-header">
+                            <span><i class="ph ph-smiley"></i> Mood & Stress</span>
+                            <span id="stress-score" class="text-xs font-medium text-primary">Stress: Low</span>
+                        </div>
+                        <div class="mood-selector mt-2">
+                            <button class="mood-btn" onclick="setMood(1)">😠</button>
+                            <button class="mood-btn" onclick="setMood(2)">😟</button>
+                            <button class="mood-btn" onclick="setMood(3)">😐</button>
+                            <button class="mood-btn" onclick="setMood(4)">🙂</button>
+                            <button class="mood-btn active" onclick="setMood(5)">😁</button>
+                        </div>
+                        <p id="mood-feedback" class="mt-2 text-small text-muted">Looking great today!</p>
+                    </div>
+
+                    <h3 class="mt-4">Mental Wellness 🧘</h3>
+                    <div class="tracker-card">
+                        <button class="btn-full" onclick="startBreathing()"><i class="ph ph-wind"></i> Calming Breathing Exercise</button>
+                        <button class="btn-full mt-2" onclick="sendQuickReply('Need guided meditation')"><i class="ph ph-headphones"></i> Guided Meditation Library</button>
+                    </div>
+                    
+                    <div class="tracker-card mt-4 disclaimer">
+                        <i class="ph ph-warning-circle"></i>
+                        <p>I am an AI assistant. My responses are not a substitute for professional medical advice.</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container panel">
+            <header class="chat-header">
+                <div class="bot-info">
+                    <div class="bot-avatar">
+                        <i class="ph ph-robot"></i>
+                    </div>
+                    <div>
+                        <h2>VitalSync Assistant</h2>
+                        <span class="status"><span class="dot"></span> Online & Analytics Active</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    <div class="message-content">
+                        Hello! I am MediBot, your AI health companion. I've been updated with a calm and clean interface. How can I assist you today?
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-replies">
+                <button class="quick-reply-btn" onclick="sendQuickReply('Generate my weekly health plan')">📊 Weekly Health Plan</button>
+                <button class="quick-reply-btn" onclick="sendQuickReply('Suggest healthy food alternatives')">🥗 Healthy Alternatives</button>
+                <button class="quick-reply-btn" onclick="sendQuickReply('I need emotional support')">🫂 Emotional Support</button>
+                <button class="quick-reply-btn" onclick="sendQuickReply('I have a headache')">🤕 Symptom Checker</button>
+            </div>
+
+            <form class="chat-input-area" id="chat-form">
+                <input type="text" id="chat-input" placeholder="Type your symptoms, feelings, or ask for routines..." autocomplete="off" required>
+                <button type="submit" class="send-btn"><i class="ph ph-paper-plane-right"></i></button>
+            </form>
+        </main>
+        
+        <!-- Breathing Exercise Modal Overlay -->
+        <div id="breathing-modal" class="modal-overlay hidden">
+            <div class="modal-content panel text-center">
+                <h2 class="mb-4">Anxiety Calming Exercise</h2>
+                <div class="breathing-circle" id="breathing-circle">
+                    <span id="breathing-text">Inhale</span>
+                </div>
+                <button class="btn-small mt-4" onclick="stopBreathing()">Close</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
